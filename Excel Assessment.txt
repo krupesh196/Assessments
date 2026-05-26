@@ -1,0 +1,80 @@
+Section A: Concept Application
+
+
+1. The first step is to clearly define the business problem and formulate specific, testable hypotheses before touching the data. An analyst should ask questions like, "Are we acquiring lower-intent traffic?" or "Is there friction in the new checkout process?" Establishing this framework prevents aimless data wandering and ensures the analysis focuses on diagnosing the specific disconnect between traffic and conversion.
+
+2. A Key Performance Indicator (KPI) is deeply tied to a specific strategic business objective, possesses clear targets or benchmarks, and drives immediate action. A standard business metric is simply a quantifiable measure (e.g., "total page views") that provides context but does not inherently signal whether a strategic goal is succeeding or failing without further context.
+
+3. * Average Order Value (AOV): Descriptive KPI. It answers the question, "What is the average monetary value of each transaction happening right now?"
+
+Customer Repeat Rate: Diagnostic KPI. It helps answer the question, "Why is our customer lifetime value changing?" or "How effectively are our retention strategies working post-acquisition?"
+
+4. * Reason for Excel: Excel is ideal for rapid, ad-hoc financial modeling, complex cell-level logic, and quick scenario testing where an analyst needs to manually manipulate or simulate variables on the fly.
+
+Reason for Power BI: Power BI is superior for creating automated, scalable data pipelines, handling massive datasets that exceed Excel's row limits, and building highly interactive dashboards with cross-filtering capabilities for end-users.
+
+5. No, "Number of Customers" is a Descriptive metric. Descriptive logic tells you what happened (e.g., "We had 10,000 customers"). Diagnostic logic explains why something happened. To diagnose revenue trends, a valid diagnostic KPI would be "Conversion Rate" or "Cart Abandonment Rate," which explains why the raw number of customers is or isn't translating into revenue.
+
+6. Raw data columns like UnitPrice are simply static attributes of a single event; they lack the context, aggregation, and benchmarks required to measure performance over time. To create a meaningful KPI, you must transform the data by: 1) Cleaning it (removing anomalies/blanks), 2) Aggregating it via calculated columns (e.g., UnitPrice * Quantity = Revenue), 3) Grouping it by a dimension (e.g., Monthly Revenue), and 4) Comparing it against a historical baseline or target.
+
+
+
+Section B: Practical Task
+
+
+Task 1: Data Profiling in Power Query
+
+Open Excel and navigate to Data > Get Data > From File > From Text/CSV, and load the dataset.
+
+Click "Transform Data" to open the Power Query Editor.
+
+Navigate to the "View" tab and check the boxes for "Column Quality", "Column Distribution", and "Column Profile".
+
+Select the "CustomerID" and "Description" columns to view the exact percentage of "Valid", "Error", and "Empty" values. This visually quantifies how many records lack identifiers, which is crucial for determining if those rows should be dropped to ensure accurate retention KPIs.
+
+Task 2: Multi-layered PivotTable for AOV and Peak Hours
+
+In your dataset, create a custom column for Total Revenue (Quantity * UnitPrice) and helper columns to extract the hour and minute from the InvoiceDate (using =HOUR(date) and =MINUTE(date)).
+
+Insert a PivotTable, dragging the 'Hour' and 'Minute' fields into the Rows area to create a time hierarchy.
+
+Drag the 'Revenue' field into the Values area (set to Sum).
+
+Add a Calculated Field (PivotTable Analyze > Fields, Items, & Sets) named AOV, using the formula =Revenue / InvoiceNo (counting distinct invoices). You can now pinpoint specific hours where traffic is high but AOV drops.
+
+Task 3: Dynamic Pareto Chart (80/20 Rule)
+
+Create a PivotTable with Product 'Description' in the Rows and Sum of 'Revenue' in the Values. Sort the Revenue from Largest to Smallest.
+
+Add a helper column next to the PivotTable to calculate the cumulative percentage: =(Current Row Revenue + Previous Cumulative Revenue) / Total Grand Revenue.
+
+Highlight the Product names, Revenue, and Cumulative Percentage columns.
+
+Go to Insert > Recommended Charts > All Charts > Combo Chart. Set Revenue as a Clustered Column (Primary Axis) and Cumulative Percentage as a Line (Secondary Axis) to instantly visualize the top 20% of products driving 80% of revenue.
+
+Task 4: Time-Series Analysis using Analysis ToolPak
+
+Aggregate your dataset into a chronological table featuring two columns: 'Month' (or Week) and 'Total Revenue'.
+
+Ensure the Data Analysis ToolPak is enabled (File > Options > Add-ins).
+
+Navigate to Data > Data Analysis. Select either "Moving Average" or "Exponential Smoothing" to map the historical baseline and smooth out short-term fluctuations.
+
+Compare the smoothed forecast output against actual revenue figures to identify significant variances or unexpected dips outside of normal seasonal trends.
+
+
+
+Section C: Mini Project
+
+
+Step 1: Cleaned Data Model (Power Query)
+Connect to the OnlineRetail dataset via Power Query. Filter out any rows with negative quantities (which represent cancellations/returns) and remove rows with null CustomerID values to ensure the data is viable for cohort analysis. Add a custom column for Total_Sales ([Quantity] * [UnitPrice]). Close and Load this refined dataset into the Excel Data Model.
+
+Step 2: Descriptive KPI Dashboard (Excel)
+Using the Data Model, insert a series of PivotTables and connected PivotCharts on a dedicated Dashboard sheet. Create visuals for Total Monthly Revenue (Line Chart), Total Unique Customers (Card/KPI view), Overall AOV, and Sales by Country (Bar Chart). Insert Slicers for 'Year/Month' and 'Country' and connect them to all PivotTables to allow for dynamic, interactive filtering.
+
+Step 3: Monthly Cohort Analysis Table
+Determine the acquisition month for each customer by calculating the minimum InvoiceDate per CustomerID. Create a matrix-style PivotTable with the "First Purchase Month" on the Rows, and the "Months Since First Purchase" (Index 0, 1, 2, etc.) on the Columns. Place the Distinct Count of CustomerID in the Values area, showing values as a "Percentage of the Row Total." Apply a green-to-red Color Scale Conditional Formatting to easily spot where churn happens fastest.
+
+Step 4: Diagnostic Report on Customer Churn Drivers
+Synthesize the findings from the dashboard and cohort table into a written summary. Compare the retention drop-offs across different geographic segments and acquisition cohorts. Highlight specific insights—such as whether a recent marketing campaign brought in a high volume of one-time buyers (explaining the steady traffic but flat revenue) or if specific countries are disproportionately diluting the AOV.
