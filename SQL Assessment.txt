@@ -1,0 +1,128 @@
+Section A: Concept Application
+
+1. SELECT * retrieves all columns from a table, which is useful for quick data exploration but consumes more memory and network bandwidth. Specifying column names retrieves only the required data, making queries faster, more efficient, and safer for production applications.
+
+2. The AS keyword is used to rename a column in the output (e.g., column_name AS new_name). This alias only changes the display name in the result set and does not modify the actual schema or table structure in the underlying database.
+
+3. Wrapping a numeric value in quotes treats it as a string literal character sequence. When compared to a numeric column, the SQL engine must perform an implicit data type conversion to evaluate the condition, which can cause performance degradation, bypass database indexes, or result in type conversion errors.
+
+4. ORDER BY Profit DESC sorts the data from highest profit to lowest, which correctly places the top 10 most profitable orders at the beginning of the result set. ORDER BY Profit ASC sorts from lowest profit to highest, which would instead return the 10 least profitable (highest loss) orders.
+
+5. The T-SQL (Microsoft SQL Server) equivalent of the LIMIT clause is the TOP clause (e.g., SELECT TOP 10 *). Syntax varies across SQL engines because different Relational Database Management Systems (RDBMS) developed proprietary extensions and features independently before unified ANSI SQL standards for row limiting were fully established and adopted.
+
+6. The logical execution order of a query with these clauses is:
+
+FROM (identifies the source tables)
+
+WHERE (filters the rows based on conditions)
+
+SELECT (extracts the specified columns)
+
+ORDER BY (sorts the final result set)
+
+LIMIT (restricts the total number of rows returned)
+
+
+
+Section B: Practical Task
+
+
+Task 1
+
+SELECT *
+FROM orders
+LIMIT 20;
+
+
+Task 2
+
+SELECT 
+    "Order ID", 
+    "Order Date", 
+    Sales AS Total_Sales, 
+    Profit
+FROM orders;
+
+
+Task 3
+
+SELECT *
+FROM orders
+WHERE Sales > 5000;
+
+
+Task 4
+
+SELECT *
+FROM orders
+ORDER BY Profit DESC
+LIMIT 10;
+
+
+
+Section C: Mini Project
+
+
+Step 1: Database Schema Creation
+
+CREATE TABLE orders (
+    "Row ID" INT PRIMARY KEY,
+    "Order ID" VARCHAR(50),
+    "Order Date" DATE,
+    "Ship Date" DATE,
+    "Ship Mode" VARCHAR(50),
+    "Customer ID" VARCHAR(50),
+    "Customer Name" VARCHAR(100),
+    Segment VARCHAR(50),
+    Country VARCHAR(50),
+    City VARCHAR(50),
+    State VARCHAR(50),
+    "Postal Code" VARCHAR(20),
+    Region VARCHAR(50),
+    "Product ID" VARCHAR(50),
+    Category VARCHAR(50),
+    "Sub-Category" VARCHAR(50),
+    "Product Name" VARCHAR(255),
+    Sales DECIMAL(10, 2),
+    Quantity INT,
+    Discount DECIMAL(4, 2),
+    Profit DECIMAL(10, 2)
+);
+
+
+Step 2: Multi-condition Filtering Queries
+
+SELECT 
+    Category,
+    Region,
+    Discount,
+    Profit
+FROM orders
+WHERE Discount >= 0.20 AND Profit < 0;
+
+
+Step 3: Aggregated Performance Report by Region  
+
+SELECT 
+    Region,
+    SUM(Sales) AS Total_Sales,
+    SUM(Profit) AS Total_Profit,
+    AVG(Discount) AS Average_Discount
+FROM orders
+GROUP BY Region
+ORDER BY Total_Profit DESC;
+
+
+Step 4: Summary of Loss-Making Transactions
+
+SELECT 
+    "Order ID",
+    "Product Name",
+    Category,
+    Region,
+    Sales,
+    Discount,
+    Profit
+FROM orders
+WHERE Profit < 0
+ORDER BY Profit ASC;
