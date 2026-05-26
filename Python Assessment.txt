@@ -1,0 +1,121 @@
+Section A: Concept Application
+
+1. 
+Use the strip() method followed by the title() method. The required execution order is string_variable.strip().title().  
+
+2. 
+Manual CSV loading reads all data as plain text strings because CSV files lack metadata defining underlying data types. The float() function is used to convert these string representations into floating-point numbers.  
+
+3. 
+A dictionary is the optimal data structure. The primary drawback of using a list is that it requires sequential iteration to find specific products, resulting in slower lookups (O(n) time complexity), and it struggles to inherently link a product name key to its respective sales total value without relying on complex, nested structures.  
+
+4. 
+The sum() function is a highly optimized built-in function evaluated in C for adding all items in an iterable efficiently. A manual for loop is comparatively slower and more verbose. A for loop is the only viable option when custom conditional logic is required during the aggregation, such as applying complex filtering rules, transforming values dynamically before adding them, or accumulating multiple different metrics simultaneously in a single iteration.  
+
+5. 
+Implement a try...except block targeting a ValueError or TypeError when attempting to cast the string via float() prior to executing the comparison operation.  
+
+6. 
+Modularizing into functions improves code reusability, simplifies unit testing, and makes the codebase easier to read and maintain. The risks of using a single large code block include severe difficulty in debugging, variable scope pollution, and an inability to easily reuse the analytical logic for other datasets or projects.
+
+
+Section B: Practical Task
+
+Task 1
+
+import csv
+
+sales_data = []
+
+with open('sales_data_sample.csv', mode='r', encoding='utf-8') as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        sales_data.append(row)
+
+for row in sales_data:
+    row['PRODUCTLINE'] = str(row.get('PRODUCTLINE', '')).strip().title()
+
+
+Task 2
+
+for row in sales_data:
+    sales_str = str(row.get('SALES', '0'))
+    clean_sales = ''.join(char for char in sales_str if char.isdigit() or char == '.')
+    if clean_sales:
+        row['SALES'] = float(clean_sales)
+    else:
+        row['SALES'] = 0.0
+
+
+Task 3
+
+product_sales = {}
+
+for row in sales_data:
+    product = row['PRODUCTLINE']
+    sale_amount = row['SALES']
+    if product in product_sales:
+        product_sales[product] += sale_amount
+    else:
+        product_sales[product] = sale_amount
+
+
+Task 4
+
+for product, total_sales in product_sales.items():
+    if total_sales > 100000:
+        print(f"{product}: High Revenue Product")
+
+
+
+Section C: Mini Project
+
+
+Step 1: Data Loading & Cleaning Engine
+
+import csv
+
+cleaned_data = []
+mismatches = 0
+
+with open('sales_data_sample.csv', mode='r', encoding='utf-8') as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        try:
+            product = str(row.get('PRODUCTLINE', '')).strip().title()
+            sales_raw = str(row.get('SALES', '0'))
+            sales_clean = ''.join(c for c in sales_raw if c.isdigit() or c == '.')
+            sales_val = float(sales_clean) if sales_clean else 0.0
+            
+            cleaned_data.append({'PRODUCTLINE': product, 'SALES': sales_val})
+        except ValueError:
+            mismatches += 1
+
+
+Step 2: Outlier Detection Logic
+
+outliers = []
+threshold = 100000
+
+for row in cleaned_data:
+    if row['SALES'] > threshold:
+        outliers.append(row)
+
+
+Step 3: Automated Console Summary Report
+
+print("Automated Sales Integrity & Reporting Engine")
+print("-" * 50)
+print(f"Total records processed: {len(cleaned_data)}")
+print(f"Data type mismatches handled: {mismatches}")
+print(f"Revenue outliers detected: {len(outliers)}")
+print("-" * 50)
+
+product_totals = {}
+for row in cleaned_data:
+    prod = row['PRODUCTLINE']
+    product_totals[prod] = product_totals.get(prod, 0) + row['SALES']
+    
+print("Validated Revenue by Product Line:")
+for prod, total in product_totals.items():
+    print(f"- {prod}: ${total:.2f}")  
