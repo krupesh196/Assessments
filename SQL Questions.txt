@@ -1,0 +1,739 @@
+Q-1. Write an SQL query to fetch “FIRST_NAME” from the Worker table using the alias name <WORKER_NAME>.
+Query: SELECT FIRST_NAME AS WORKER_NAME FROM Worker;
+Output:
++-------------+
+| WORKER_NAME |
++-------------+
+| Monika      |
+| Niharika    |
+| Vishal      |
+| Amitabh     |
+| Vivek       |
+| Vipul       |
+| Satish      |
+| Geetika     |
++-------------+
+8 rows in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-2. Write an SQL query to fetch “FIRST_NAME” from the Worker table in upper case.
+Query: SELECT UPPER(FIRST_NAME) FROM Worker;
+Output:
++-------------------+
+| UPPER(FIRST_NAME) |
++-------------------+
+| MONIKA            |
+| NIHARIKA          |
+| VISHAL            |
+| AMITABH           |
+| VIVEK             |
+| VIPUL             |
+| SATISH            |
+| GEETIKA           |
++-------------------+
+8 rows in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-3. Write an SQL query to fetch unique values of DEPARTMENT from the Worker table.
+Query: SELECT DISTINCT DEPARTMENT FROM Worker;
+Output:
++------------+
+| DEPARTMENT |
++------------+
+| HR         |
+| Admin      |
+| Account    |
++------------+
+3 rows in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-4. Write an SQL query to print the first three characters of FIRST_NAME from the Worker table.
+Query: SELECT SUBSTRING(FIRST_NAME, 1, 3) FROM Worker;
+Output:
++-----------------------------+
+| SUBSTRING(FIRST_NAME, 1, 3) |
++-----------------------------+
+| Mon                         |
+| Nih                         |
+| Vis                         |
+| Ami                         |
+| Viv                         |
+| Vip                         |
+| Sat                         |
+| Gee                         |
++-----------------------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-5. Write an SQL query to find the position of the alphabet (‘a’) in the first name column ‘Amitabh’ from the Worker table.
+Query: SELECT INSTR(FIRST_NAME, BINARY 'a') FROM Worker WHERE FIRST_NAME = 'Amitabh';
+Output:
++-------------------------------+
+| INSTR(FIRST_NAME, BINARY 'a') |
++-------------------------------+
+|                             1 |
++-------------------------------+
+1 row in set, 1 warning (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-6. Write an SQL query to print the FIRST_NAME from the Worker table after removing white spaces from the right side.
+Query: SELECT RTRIM(FIRST_NAME) FROM Worker;
+Output:
++-------------------+
+| RTRIM(FIRST_NAME) |
++-------------------+
+| Monika            |
+| Niharika          |
+| Vishal            |
+| Amitabh           |
+| Vivek             |
+| Vipul             |
+| Satish            |
+| Geetika           |
++-------------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-7. Write an SQL query to print the DEPARTMENT from the Worker table after removing white spaces from the left side.
+Query: SELECT LTRIM(DEPARTMENT) FROM Worker;
+Output:
++-------------------+
+| LTRIM(DEPARTMENT) |
++-------------------+
+| HR                |
+| Admin             |
+| HR                |
+| Admin             |
+| Admin             |
+| Account           |
+| Account           |
+| Admin             |
++-------------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-8. Write an SQL query that fetches the unique values of DEPARTMENT from the Worker table and prints its length.
+Query: SELECT DISTINCT DEPARTMENT, LENGTH(DEPARTMENT) FROM Worker;
+Output:
++------------+--------------------+
+| DEPARTMENT | LENGTH(DEPARTMENT) |
++------------+--------------------+
+| HR         |                  2 |
+| Admin      |                  5 |
+| Account    |                  7 |
++------------+--------------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-9. Write an SQL query to print the FIRST_NAME from the Worker table after replacing ‘a’ with ‘A’.
+Query: SELECT REPLACE(FIRST_NAME, 'a', 'A') FROM Worker;
+Output:
++-------------------------------+
+| REPLACE(FIRST_NAME, 'a', 'A') |
++-------------------------------+
+| MonikA                        |
+| NihArikA                      |
+| VishAl                        |
+| AmitAbh                       |
+| Vivek                         |
+| Vipul                         |
+| SAtish                        |
+| GeetikA                       |
++-------------------------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-10. Write an SQL query to print the FIRST_NAME and LAST_NAME from the Worker table into a single column COMPLETE_NAME. A space char should separate them.
+Query: SELECT CONCAT(FIRST_NAME, ' ', LAST_NAME) AS COMPLETE_NAME FROM Worker;
+Output:
++-----------------+
+| COMPLETE_NAME   |
++-----------------+
+| Monika Arora    |
+| Niharika Verma  |
+| Vishal Singhal  |
+| Amitabh Singh   |
+| Vivek Bhati     |
+| Vipul Diwan     |
+| Satish Kumar    |
+| Geetika Chauhan |
++-----------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-11. Write an SQL query to print all Worker details from the Worker table order by FIRST_NAME Ascending.
+Query: SELECT * FROM Worker ORDER BY FIRST_NAME ASC;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-12. Write an SQL query to print all Worker details from the Worker table order by FIRST_NAME Ascending and DEPARTMENT Descending.
+Query: SELECT * FROM Worker ORDER BY FIRST_NAME ASC, DEPARTMENT DESC;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-13. Write an SQL query to print details for Workers with the first names “Vipul” and “Satish” from the Worker table.
+Query: SELECT * FROM Worker WHERE FIRST_NAME IN ('Vipul', 'Satish');
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
++-----------+------------+-----------+--------+---------------------+------------+
+2 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-14. Write an SQL query to print details of workers excluding first names, “Vipul” and “Satish” from the Worker table.
+Query: SELECT * FROM Worker WHERE FIRST_NAME NOT IN ('Vipul', 'Satish');
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+6 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-15. Write an SQL query to print details of Workers with DEPARTMENT name as “Admin”.
+Query: SELECT * FROM Worker WHERE DEPARTMENT = 'Admin';
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-16. Write an SQL query to print details of the Workers whose FIRST_NAME contains ‘a’.
+Query: SELECT * FROM Worker WHERE FIRST_NAME LIKE '%a%';
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+6 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-17. Write an SQL query to print details of the Workers whose FIRST_NAME ends with ‘a’.
+Query: SELECT * FROM Worker WHERE FIRST_NAME LIKE '%a';
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-18. Write an SQL query to print details of the Workers whose FIRST_NAME ends with ‘h’ and contains six alphabets.
+Query: SELECT * FROM Worker WHERE FIRST_NAME LIKE '_____h';
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
++-----------+------------+-----------+--------+---------------------+------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-19. Write an SQL query to print details of the Workers whose SALARY lies between 100000 and 500000.
+Query: SELECT * FROM Worker WHERE SALARY BETWEEN 100000 AND 500000;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
++-----------+------------+-----------+--------+---------------------+------------+
+5 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-20. Write an SQL query to print details of the Workers who joined in Feb 2021.
+Query: SELECT * FROM Worker WHERE YEAR(JOINING_DATE) = 2021 AND MONTH(JOINING_DATE) = 2;
+Output:
+Empty set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-21. Write an SQL query to fetch the count of employees working in the department ‘Admin’.
+Query: SELECT COUNT(*) FROM Worker WHERE DEPARTMENT = 'Admin';
+Output:
++----------+
+| COUNT(*) |
++----------+
+|        4 |
++----------+
+1 row in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-22. Write an SQL query to fetch worker names with salaries >= 50000 and <= 100000.
+Query: SELECT FIRST_NAME, LAST_NAME FROM Worker WHERE SALARY >= 50000 AND SALARY <= 100000;
+Output:
++------------+-----------+
+| FIRST_NAME | LAST_NAME |
++------------+-----------+
+| Monika     | Arora     |
+| Niharika   | Verma     |
+| Satish     | Kumar     |
+| Geetika    | Chauhan   |
++------------+-----------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-23. Write an SQL query to fetch the number of workers for each department in descending order.
+Query: SELECT DEPARTMENT, COUNT(WORKER_ID) AS No_Of_Workers FROM Worker GROUP BY DEPARTMENT ORDER BY No_Of_Workers DESC;
+Output:
++------------+---------------+
+| DEPARTMENT | No_Of_Workers |
++------------+---------------+
+| Admin      |             4 |
+| HR         |             2 |
+| Account    |             2 |
++------------+---------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-24. Write an SQL query to print details of the Workers who are also Managers.
+Query: SELECT W.FIRST_NAME, W.LAST_NAME, T.WORKER_TITLE FROM Worker W JOIN Title T ON W.WORKER_ID = T.WORKER_REF_ID WHERE T.WORKER_TITLE = 'Manager';
+Output:
++------------+-----------+--------------+
+| FIRST_NAME | LAST_NAME | WORKER_TITLE |
++------------+-----------+--------------+
+| Monika     | Arora     | Manager      |
+| Vivek      | Bhati     | Manager      |
+| Monika     | Arora     | Manager      |
+| Vivek      | Bhati     | Manager      |
++------------+-----------+--------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-25. Write an SQL query to fetch duplicate records having matching data in some fields of a table.
+Query: SELECT WORKER_TITLE, AFFECTED_FROM, COUNT(*) FROM Title GROUP BY WORKER_TITLE, AFFECTED_FROM HAVING COUNT(*) > 1;
+Output:
++---------------+---------------------+----------+
+| WORKER_TITLE  | AFFECTED_FROM       | COUNT(*) |
++---------------+---------------------+----------+
+| Manager       | 2023-02-20 00:00:00 |        2 |
+| Executive     | 2023-06-11 00:00:00 |        6 |
+| Manager       | 2023-06-11 00:00:00 |        2 |
+| Asst. Manager | 2023-06-11 00:00:00 |        2 |
+| Lead          | 2023-06-11 00:00:00 |        4 |
++---------------+---------------------+----------+
+5 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-26. Write an SQL query to show only odd rows from a table.
+Query: SELECT * FROM Worker WHERE MOD(WORKER_ID, 2) <> 0;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
++-----------+------------+-----------+--------+---------------------+------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-27. Write an SQL query to show only even rows from a table.
+Query: SELECT * FROM Worker WHERE MOD(WORKER_ID, 2) = 0;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-28. Write an SQL query to clone a new table from another table.
+Query: CREATE TABLE WorkerClone LIKE Worker;
+Output:
+Query OK, 0 rows affected (0.05 sec)
+
+--------------------------------------------------------------------
+
+Q-29. Write an SQL query to fetch intersecting records of two tables.
+Query: SELECT W.* FROM Worker W INNER JOIN Bonus B ON W.WORKER_ID = B.WORKER_REF_ID;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
++-----------+------------+-----------+--------+---------------------+------------+
+5 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-30. Write an SQL query to show records from one table that another table does not have.
+Query: SELECT * FROM Worker WHERE WORKER_ID NOT IN (SELECT WORKER_REF_ID FROM Bonus);
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+5 rows in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-31. Write an SQL query to show the current date and time.
+Query: SELECT NOW();
+Output:
++---------------------+
+| NOW()               |
++---------------------+
+| 2026-06-01 11:50:14 |
++---------------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-32. Write an SQL query to show the top n (say 10) records of a table.
+Query: SELECT * FROM Worker ORDER BY SALARY DESC LIMIT 10;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
++-----------+------------+-----------+--------+---------------------+------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-33. Write an SQL query to determine the nth (say n=5) highest salary from a table.
+Query: SELECT DISTINCT SALARY FROM Worker ORDER BY SALARY DESC LIMIT 4, 1;
+Output:
++--------+
+| SALARY |
++--------+
+|  90000 |
++--------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-34. Write an SQL query to determine the 5th highest salary without using the TOP or limit method.
+Query: SELECT SALARY FROM Worker W1 WHERE 4 = (SELECT COUNT(DISTINCT (W2.SALARY)) FROM Worker W2 WHERE W2.SALARY > W1.SALARY);
+Output:
++--------+
+| SALARY |
++--------+
+|  90000 |
++--------+
+1 row in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-35. Write an SQL query to fetch the list of employees with the same salary.
+Query: SELECT W1.FIRST_NAME, W1.SALARY FROM Worker W1, Worker W2 WHERE W1.SALARY = W2.SALARY AND W1.WORKER_ID != W2.WORKER_ID;
+Output:
++------------+--------+
+| FIRST_NAME | SALARY |
++------------+--------+
+| Vivek      | 500000 |
+| Amitabh    | 500000 |
++------------+--------+
+2 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-36. Write an SQL query to show the second-highest salary from a table.
+Query: SELECT MAX(SALARY) FROM Worker WHERE SALARY NOT IN (SELECT MAX(SALARY) FROM Worker);
+Output:
++-------------+
+| MAX(SALARY) |
++-------------+
+|      300000 |
++-------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-37. Write an SQL query to show one row twice in the results from a table.
+Query: SELECT FIRST_NAME, DEPARTMENT FROM Worker WHERE DEPARTMENT = 'HR' UNION ALL SELECT FIRST_NAME, DEPARTMENT FROM Worker WHERE DEPARTMENT = 'HR';
+Output:
++------------+------------+
+| FIRST_NAME | DEPARTMENT |
++------------+------------+
+| Monika     | HR         |
+| Vishal     | HR         |
+| Monika     | HR         |
+| Vishal     | HR         |
++------------+------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-38. Write an SQL query to fetch intersecting records of two tables.
+Query: SELECT DISTINCT W.FIRST_NAME FROM Worker W INNER JOIN Title T ON W.WORKER_ID = T.WORKER_REF_ID;
+Output:
++------------+
+| FIRST_NAME |
++------------+
+| Monika     |
+| Niharika   |
+| Vishal     |
+| Amitabh    |
+| Vivek      |
+| Vipul      |
+| Satish     |
+| Geetika    |
++------------+
+8 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-39. Write an SQL query to fetch the first 50% of records from a table.
+Query: SELECT * FROM Worker WHERE WORKER_ID <= (SELECT COUNT(*)/2 FROM Worker);
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
+|         2 | Niharika   | Verma     |  80000 | 2021-06-11 09:00:00 | Admin      |
+|         3 | Vishal     | Singhal   | 300000 | 2020-02-21 09:00:00 | HR         |
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-40. Write an SQL query to fetch the departments that have less than five people in them.
+Query: SELECT DEPARTMENT, COUNT(WORKER_ID) AS 'Number of Workers' FROM Worker GROUP BY DEPARTMENT HAVING COUNT(WORKER_ID) < 5;
+Output:
++------------+-------------------+
+| DEPARTMENT | Number of Workers |
++------------+-------------------+
+| HR         |                 2 |
+| Admin      |                 4 |
+| Account    |                 2 |
++------------+-------------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-41. Write an SQL query to show all departments along with the number of people in there.
+Query: SELECT DEPARTMENT, COUNT(WORKER_ID) AS 'Number of Workers' FROM Worker GROUP BY DEPARTMENT;
+Output:
++------------+-------------------+
+| DEPARTMENT | Number of Workers |
++------------+-------------------+
+| HR         |                 2 |
+| Admin      |                 4 |
+| Account    |                 2 |
++------------+-------------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-42. Write an SQL query to show the last record from a table.
+Query: SELECT * FROM Worker ORDER BY WORKER_ID DESC LIMIT 1;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-43. Write an SQL query to fetch the first row of a table.
+Query: SELECT * FROM Worker ORDER BY WORKER_ID ASC LIMIT 1;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         1 | Monika     | Arora     | 100000 | 2020-02-21 09:00:00 | HR         |
++-----------+------------+-----------+--------+---------------------+------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-44. Write an SQL query to fetch the last five records from a table.
+Query: SELECT * FROM (SELECT * FROM Worker ORDER BY WORKER_ID DESC LIMIT 5) AS sub ORDER BY WORKER_ID ASC;
+Output:
++-----------+------------+-----------+--------+---------------------+------------+
+| WORKER_ID | FIRST_NAME | LAST_NAME | SALARY | JOINING_DATE        | DEPARTMENT |
++-----------+------------+-----------+--------+---------------------+------------+
+|         4 | Amitabh    | Singh     | 500000 | 2020-02-21 09:00:00 | Admin      |
+|         5 | Vivek      | Bhati     | 500000 | 2021-06-11 09:00:00 | Admin      |
+|         6 | Vipul      | Diwan     | 200000 | 2021-06-11 09:00:00 | Account    |
+|         7 | Satish     | Kumar     |  75000 | 2020-01-21 09:00:00 | Account    |
+|         8 | Geetika    | Chauhan   |  90000 | 2021-04-11 09:00:00 | Admin      |
++-----------+------------+-----------+--------+---------------------+------------+
+5 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-45. Write an SQL query to print the names of employees having the highest salary in each department.
+Query: SELECT t.DEPARTMENT, t.FIRST_NAME, t.SALARY FROM (SELECT MAX(SALARY) AS TotalSalary, DEPARTMENT FROM Worker GROUP BY DEPARTMENT) AS TempNew INNER JOIN Worker t ON TempNew.DEPARTMENT = t.DEPARTMENT AND TempNew.TotalSalary = t.SALARY;
+Output:
++------------+------------+--------+
+| DEPARTMENT | FIRST_NAME | SALARY |
++------------+------------+--------+
+| HR         | Vishal     | 300000 |
+| Admin      | Amitabh    | 500000 |
+| Admin      | Vivek      | 500000 |
+| Account    | Vipul      | 200000 |
++------------+------------+--------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-46. Write an SQL query to fetch three max salaries from a table.
+Query: SELECT DISTINCT SALARY FROM Worker ORDER BY SALARY DESC LIMIT 3;
+Output:
++--------+
+| SALARY |
++--------+
+| 500000 |
+| 300000 |
+| 200000 |
++--------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-47. Write an SQL query to fetch three min salaries from a table.
+Query: SELECT DISTINCT SALARY FROM Worker ORDER BY SALARY ASC LIMIT 3;
+Output:
++--------+
+| SALARY |
++--------+
+|  75000 |
+|  80000 |
+|  90000 |
++--------+
+3 rows in set (0.01 sec)
+
+--------------------------------------------------------------------
+
+Q-48. Write an SQL query to fetch nth max salaries from a table.
+Query: SELECT DISTINCT SALARY FROM Worker ORDER BY SALARY DESC LIMIT 3, 1;
+Output:
++--------+
+| SALARY |
++--------+
+| 100000 |
++--------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-49. Write an SQL query to fetch departments along with the total salaries paid for each of them.
+Query: SELECT DEPARTMENT, SUM(SALARY) AS Total_Salary FROM Worker GROUP BY DEPARTMENT;
+Output:
++------------+--------------+
+| DEPARTMENT | Total_Salary |
++------------+--------------+
+| HR         |       400000 |
+| Admin      |      1170000 |
+| Account    |       275000 |
++------------+--------------+
+3 rows in set (0.00 sec)
+
+--------------------------------------------------------------------
+
+Q-50. Write an SQL query to fetch the names of workers who earn the highest salary.
+Query: SELECT FIRST_NAME, SALARY FROM Worker WHERE SALARY = (SELECT MAX(SALARY) FROM Worker);
+Output:
++------------+--------+
+| FIRST_NAME | SALARY |
++------------+--------+
+| Amitabh    | 500000 |
+| Vivek      | 500000 |
++------------+--------+
+2 rows in set (0.00 sec)
